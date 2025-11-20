@@ -9,7 +9,7 @@ const Dashboard = ({ navigation, route = {} }) => {
   if (!currentUser) {
     return (
       <View style={styles.container}>
-        <Text style={{ color: "#666", marginBottom: 20 }}>
+        <Text style={{ color: "#FFD700", marginBottom: 20 }}>
           Session expired. Please login again.
         </Text>
         <TouchableOpacity
@@ -25,13 +25,6 @@ const Dashboard = ({ navigation, route = {} }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.welcome}>Welcome, {currentUser.username}!</Text>
-
-      <TouchableOpacity
-        style={styles.logoutButton}
-        onPress={() => navigation.replace("Login")}
-      >
-        <Text style={styles.logoutText}>Logout</Text>
-      </TouchableOpacity>
 
       <View style={styles.optionsContainer}>
         <TouchableOpacity
@@ -55,6 +48,13 @@ const Dashboard = ({ navigation, route = {} }) => {
           <Text style={styles.optionText}>💭 Comment</Text>
         </TouchableOpacity>
       </View>
+
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={() => navigation.replace("Login")}
+      >
+        <Text style={styles.logoutText}>Logout</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -64,22 +64,22 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#fce4ec",
+    backgroundColor: "#000000",
   },
   welcome: {
     fontSize: 22,
     fontWeight: "bold",
     marginBottom: 20,
-    color: "#880e4f",
+    color: "#FFD700",
   },
   logoutButton: {
-    backgroundColor: "#f48fb1",
+    backgroundColor: "#FFD700",
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 20,
     marginBottom: 40,
   },
-  logoutText: { color: "#fff", fontWeight: "bold" },
+  logoutText: { color: "#000000", fontWeight: "bold" },
   optionsContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     width: "90%",
   },
   optionButton: {
-    backgroundColor: "#ce93d8",
+    backgroundColor: "#FFD700",
     paddingHorizontal: 20,
     paddingVertical: 15,
     borderRadius: 25,
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     minWidth: 120,
     alignItems: "center",
   },
-  optionText: { color: "#fff", fontWeight: "bold", fontSize: 16 },
+  optionText: { color: "#000000", fontWeight: "bold", fontSize: 16 },
 });
 
 export default Dashboard;

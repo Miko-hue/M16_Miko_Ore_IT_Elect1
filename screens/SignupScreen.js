@@ -64,10 +64,10 @@ export default function SignupScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, justifyContent: "center", alignItems: "center", padding: 20, backgroundColor: "#fff" },
-  title: { fontSize: 32, fontWeight: "bold", marginBottom: 30, color: "#333" },
-  input: { width: "100%", borderWidth: 1, borderColor: "#ccc", borderRadius: 25, paddingHorizontal: 20, paddingVertical: 12, fontSize: 16, marginBottom: 15, backgroundColor: "#f9f9f9" },
-  button: { backgroundColor: "#D16BA5", width: "100%", paddingVertical: 14, borderRadius: 25, alignItems: "center", marginTop: 10 },
-  buttonText: { color: "#fff", fontWeight: "bold", fontSize: 16 },
-  link: { color: "#D16BA5", marginTop: 20, fontSize: 14 },
+  container: { flexGrow: 1, justifyContent: "center", alignItems: "center", padding: 20, backgroundColor: "#000000" },
+  title: { fontSize: 32, fontWeight: "bold", marginBottom: 30, color: "#FFD700" },
+  input: { width: "100%", borderWidth: 1, borderColor: "#333333", borderRadius: 25, paddingHorizontal: 20, paddingVertical: 12, fontSize: 16, marginBottom: 15, backgroundColor: "#000000", color: "#FFD700" },
+  button: { backgroundColor: "#FFD700", width: "100%", paddingVertical: 14, borderRadius: 25, alignItems: "center", marginTop: 10 },
+  buttonText: { color: "#000000", fontWeight: "bold", fontSize: 16 },
+  link: { color: "#FFD700", marginTop: 20, fontSize: 14 },
 });

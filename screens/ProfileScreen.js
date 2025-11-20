@@ -192,12 +192,12 @@ export default function ProfileScreen({ navigation, route = {} }) {
   if (!currentUser) {
     return (
       <View style={styles.center}>
-        <Text style={{ color: "#666", marginBottom: 20 }}>Session expired. Please login again.</Text>
+        <Text style={{ color: "#FFD700", marginBottom: 20 }}>Session expired. Please login again.</Text>
         <TouchableOpacity
-          style={{ backgroundColor: "#ce93d8", padding: 15, borderRadius: 10 }}
+          style={{ backgroundColor: "#FFD700", padding: 15, borderRadius: 10 }}
           onPress={() => navigation.replace("Login")}
         >
-          <Text style={{ color: "#fff", fontWeight: "bold" }}>Go to Login</Text>
+          <Text style={{ color: "#000000", fontWeight: "bold" }}>Go to Login</Text>
         </TouchableOpacity>
       </View>
     );
@@ -289,58 +289,59 @@ export default function ProfileScreen({ navigation, route = {} }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
+  container: { flex: 1, backgroundColor: "#000000" },
   header: {
-    backgroundColor: "#ce93d8",
+    backgroundColor: "#FFD700",
     paddingTop: 50,
     paddingBottom: 15,
     paddingHorizontal: 15,
   },
-  backButton: { color: "#fff", fontSize: 16, marginBottom: 5 },
+  backButton: { color: "#000000", fontSize: 16, marginBottom: 5 },
   title: {
     fontSize: 22,
     fontWeight: "bold",
-    color: "#fff",
+    color: "#000000",
     textAlign: "center",
   },
   center: { flex: 1, justifyContent: "center", alignItems: "center" },
-  profileSection: { alignItems: "center", padding: 20, borderBottomWidth: 1, borderColor: "#eee" },
-  sectionTitle: { fontSize: 18, fontWeight: "bold", marginBottom: 15, color: "#880e4f" },
+  profileSection: { alignItems: "center", padding: 20, borderBottomWidth: 1, borderColor: "#333333" },
+  sectionTitle: { fontSize: 18, fontWeight: "bold", marginBottom: 15, color: "#FFD700" },
   profilePicContainer: { marginBottom: 10 },
-  profilePic: { width: 120, height: 120, borderRadius: 60, borderWidth: 3, borderColor: "#ce93d8" },
+  profilePic: { width: 120, height: 120, borderRadius: 60, borderWidth: 3, borderColor: "#FFD700" },
   placeholderPic: {
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: "#ce93d8",
+    backgroundColor: "#FFD700",
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 3,
-    borderColor: "#ddd",
+    borderColor: "#333333",
   },
-  placeholderText: { fontSize: 48, color: "#fff", fontWeight: "bold" },
-  username: { fontSize: 20, fontWeight: "bold", marginBottom: 10, color: "#333" },
-  uploadButton: { backgroundColor: "#ce93d8", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 25 },
-  uploadButtonText: { color: "#fff", fontWeight: "bold" },
-  infoText: { fontSize: 12, color: "#999", marginTop: 8, fontStyle: "italic" },
-  selfieSection: { padding: 20, borderBottomWidth: 1, borderColor: "#eee" },
+  placeholderText: { fontSize: 48, color: "#000000", fontWeight: "bold" },
+  username: { fontSize: 20, fontWeight: "bold", marginBottom: 10, color: "#FFD700" },
+  uploadButton: { backgroundColor: "#FFD700", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 25 },
+  uploadButtonText: { color: "#000000", fontWeight: "bold" },
+  infoText: { fontSize: 12, color: "#FFD700", marginTop: 8, fontStyle: "italic" },
+  selfieSection: { padding: 20, borderBottomWidth: 1, borderColor: "#333333" },
   captionInput: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: "#333333",
     borderRadius: 10,
     padding: 12,
     marginBottom: 15,
-    backgroundColor: "#f9f9f9",
+    backgroundColor: "#000000",
+    color: "#FFD700",
     minHeight: 60,
   },
   buttonRow: { flexDirection: "row", justifyContent: "space-between" },
-  cameraButton: { backgroundColor: "#f48fb1", flex: 1, marginRight: 10, paddingVertical: 12, borderRadius: 25, alignItems: "center" },
-  galleryButton: { backgroundColor: "#ce93d8", flex: 1, paddingVertical: 12, borderRadius: 25, alignItems: "center" },
-  buttonText: { color: "#fff", fontWeight: "bold", fontSize: 14 },
+  cameraButton: { backgroundColor: "#FFD700", flex: 1, marginRight: 10, paddingVertical: 12, borderRadius: 25, alignItems: "center" },
+  galleryButton: { backgroundColor: "#FFD700", flex: 1, paddingVertical: 12, borderRadius: 25, alignItems: "center" },
+  buttonText: { color: "#000000", fontWeight: "bold", fontSize: 14 },
   postsSection: { padding: 20, paddingBottom: 40 },
-  emptyText: { textAlign: "center", color: "#666", marginTop: 10 },
-  postCard: { backgroundColor: "#fce4ec", borderRadius: 15, padding: 15, marginBottom: 15 },
+  emptyText: { textAlign: "center", color: "#FFD700", marginTop: 10 },
+  postCard: { backgroundColor: "#000000", borderRadius: 15, padding: 15, marginBottom: 15 },
   selfieImage: { width: "100%", height: 300, borderRadius: 10, marginBottom: 10 },
-  caption: { fontSize: 16, color: "#333", marginBottom: 5 },
-  timestamp: { fontSize: 12, color: "#666" },
+  caption: { fontSize: 16, color: "#FFD700", marginBottom: 5 },
+  timestamp: { fontSize: 12, color: "#FFD700" },
 });

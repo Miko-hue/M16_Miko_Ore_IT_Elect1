@@ -114,13 +114,13 @@ const ChatScreen = ({ navigation, route }) => {
       return (
         <Image
           source={{ uri: user.profile_picture }}
-          style={{ width: size, height: size, borderRadius: size / 2, marginRight: 10, borderWidth: 2, borderColor: "#ce93d8" }}
+          style={{ width: size, height: size, borderRadius: size / 2, marginRight: 10, borderWidth: 2, borderColor: "#FFD700" }}
         />
       );
     }
     return (
-      <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#ce93d8", justifyContent: "center", alignItems: "center", marginRight: 10 }}>
-        <Text style={{ color: "#fff", fontWeight: "bold", fontSize: size / 2.5 }}>
+      <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#FFD700", justifyContent: "center", alignItems: "center", marginRight: 10 }}>
+        <Text style={{ color: "#000000", fontWeight: "bold", fontSize: size / 2.5 }}>
           {user?.username?.charAt(0).toUpperCase() || "?"}
         </Text>
       </View>
@@ -137,18 +137,18 @@ const ChatScreen = ({ navigation, route }) => {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: "#fff" }}
+      style={{ flex: 1, backgroundColor: "#000000" }}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
       keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 100}
     >
       {/* Header */}
-      <View style={{ backgroundColor: "#ce93d8", padding: 15, paddingTop: 50 }}>
+      <View style={{ backgroundColor: "#FFD700", padding: 15, paddingTop: 50 }}>
         <TouchableOpacity onPress={() => selectedUser ? backToUserList() : navigation.goBack()}>
-          <Text style={{ color: "#fff", fontSize: 14, marginBottom: 5 }}>
+          <Text style={{ color: "#000000", fontSize: 14, marginBottom: 5 }}>
             {selectedUser ? "← Back to Chats" : "← Back to Dashboard"}
           </Text>
         </TouchableOpacity>
-        <Text style={{ color: "#fff", fontWeight: "bold", fontSize: 20 }}>
+        <Text style={{ color: "#000000", fontWeight: "bold", fontSize: 20 }}>
           {selectedUser ? selectedUser.username : "Messenger"}
         </Text>
       </View>
@@ -159,11 +159,11 @@ const ChatScreen = ({ navigation, route }) => {
           data={users}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (
-            <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", padding: 15, borderBottomWidth: 1, borderBottomColor: "#eee" }} onPress={() => selectUser(item)}>
+            <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", padding: 15, borderBottomWidth: 1, borderBottomColor: "#333333" }} onPress={() => selectUser(item)}>
               {renderProfilePic(item, 60)}
               <View>
                 <Text style={{ fontWeight: "bold", fontSize: 16 }}>{item.username}</Text>
-                <Text style={{ fontSize: 13, color: "#999" }}>Tap to chat</Text>
+                <Text style={{ fontSize: 13, color: "#FFD700" }}>Tap to chat</Text>
               </View>
             </TouchableOpacity>
           )}
@@ -182,14 +182,14 @@ const ChatScreen = ({ navigation, route }) => {
                 <View style={{ flexDirection: "row", justifyContent: isMine ? "flex-end" : "flex-start", marginVertical: 5, paddingHorizontal: 10 }}>
                   {!isMine && renderProfilePic(selectedUser, 50)}
                   <View style={{
-                    backgroundColor: isMine ? "#f8bbd0" : "#fce4ec",
-                    padding: 10,
-                    borderRadius: 15,
-                    maxWidth: "70%"
-                  }}>
-                    <Text style={{ fontWeight: "bold", color: "#880e4f" }}>{isMine ? "You" : selectedUser.username}</Text>
-                    <Text style={{ color: "#333", marginVertical: 2 }}>{item.message}</Text>
-                    <Text style={{ fontSize: 10, color: "#666", textAlign: "right" }}>{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
+                      backgroundColor: "#FFD700",
+                      padding: 10,
+                      borderRadius: 15,
+                      maxWidth: "70%"
+                    }}>
+                      <Text style={{ fontWeight: "bold", color: "#000000" }}>{isMine ? "You" : selectedUser.username}</Text>
+                      <Text style={{ color: "#000000", marginVertical: 2 }}>{item.message}</Text>
+                      <Text style={{ fontSize: 10, color: "#000000", textAlign: "right" }}>{new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Text>
                   </View>
                   {isMine && renderProfilePic(currentUser, 50)}
                 </View>
@@ -200,9 +200,9 @@ const ChatScreen = ({ navigation, route }) => {
           />
 
           {/* Input */}
-          <View style={{ flexDirection: "row", padding: 10, borderTopWidth: 1, borderColor: "#ddd", alignItems: "center", backgroundColor: "#fff" }}>
+          <View style={{ flexDirection: "row", padding: 10, borderTopWidth: 1, borderColor: "#333333", alignItems: "center", backgroundColor: "#000000" }}>
             <TextInput
-              style={{ flex: 1, borderWidth: 1, borderColor: "#ccc", borderRadius: 25, paddingHorizontal: 15, paddingVertical: 10, marginRight: 10, backgroundColor: "#f9f9f9" }}
+              style={{ flex: 1, borderWidth: 1, borderColor: "#333333", borderRadius: 25, paddingHorizontal: 15, paddingVertical: 10, marginRight: 10, backgroundColor: "#000000", color: "#FFD700" }}
               placeholder="Type a message..."
               value={text}
               onChangeText={setText}
@@ -210,11 +210,11 @@ const ChatScreen = ({ navigation, route }) => {
               maxLength={500}
             />
             <TouchableOpacity
-              style={{ backgroundColor: text.trim() ? "#ce93d8" : "#ddd", paddingHorizontal: 20, paddingVertical: 12, borderRadius: 25 }}
+              style={{ backgroundColor: text.trim() ? "#FFD700" : "#333333", paddingHorizontal: 20, paddingVertical: 12, borderRadius: 25 }}
               onPress={sendMessage}
               disabled={!text.trim()}
             >
-              <Text style={{ color: "#fff", fontWeight: "bold" }}>Send</Text>
+              <Text style={{ color: "#000000", fontWeight: "bold" }}>Send</Text>
             </TouchableOpacity>
           </View>
         </>

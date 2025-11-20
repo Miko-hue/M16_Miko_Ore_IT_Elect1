@@ -111,15 +111,15 @@ export default function Komento({ route = {}, navigation }) {
 
   if (!currentUser) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>
-        <Text style={{ color: '#666', marginBottom: 20 }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#000000' }}>
+        <Text style={{ color: '#FFD700', marginBottom: 20 }}>
           Session expired. Please login again.
         </Text>
         <TouchableOpacity
-          style={{ backgroundColor: '#1877F2', padding: 15, borderRadius: 10 }}
+          style={{ backgroundColor: '#FFD700', padding: 15, borderRadius: 10 }}
           onPress={() => navigation.replace('Login')}
         >
-          <Text style={{ color: '#fff', fontWeight: 'bold' }}>Go to Login</Text>
+          <Text style={{ color: '#000000', fontWeight: 'bold' }}>Go to Login</Text>
         </TouchableOpacity>
       </View>
     );
@@ -127,7 +127,7 @@ export default function Komento({ route = {}, navigation }) {
 
   return (
     <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: '#F0F2F5' }}
+      style={{ flex: 1, backgroundColor: '#000000' }}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
@@ -215,7 +215,7 @@ export default function Komento({ route = {}, navigation }) {
           <TextInput
             style={styles.input}
             placeholder="Write a comment..."
-            placeholderTextColor="#65676B"
+            placeholderTextColor="#FFD700"
             value={text}
             onChangeText={setText}
             multiline
@@ -241,9 +241,9 @@ export default function Komento({ route = {}, navigation }) {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#000000',
     borderBottomWidth: 1,
-    borderBottomColor: '#E4E6EB',
+    borderBottomColor: '#333333',
   },
   headerTop: {
     flexDirection: 'row',
@@ -255,23 +255,23 @@ const styles = StyleSheet.create({
   },
   backText: {
     fontSize: 24,
-    color: '#050505',
+    color: '#FFD700',
   },
   headerTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#050505',
+    color: '#FFD700',
   },
   commentText: {
     fontSize: 16,
-    color: '#1877F2',
+    color: '#FFD700',
     fontWeight: '600',
   },
   scrollView: {
     flex: 1,
   },
   postContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#000000',
     marginBottom: 8,
   },
   postHeader: {
@@ -286,7 +286,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   placeholderPostPic: {
-    backgroundColor: '#1877F2',
+    backgroundColor: '#FFD700',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -304,26 +304,26 @@ const styles = StyleSheet.create({
   },
   postDate: {
     fontSize: 13,
-    color: '#65676B',
+    color: '#FFD700',
   },
   mainPhoto: {
     width: '100%',
     height: 500,
-    backgroundColor: '#F0F2F5',
+    backgroundColor: '#000000',
   },
   placeholderMainPhoto: {
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#ce93d8',
+    backgroundColor: '#FFD700',
   },
   placeholderMainText: {
     fontSize: 120,
-    color: '#fff',
+    color: '#000000',
     fontWeight: 'bold',
   },
   uploadPrompt: {
     fontSize: 16,
-    color: '#fff',
+    color: '#000000',
     marginTop: 20,
     fontStyle: 'italic',
   },
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
   },
   noCommentsText: {
     textAlign: 'center',
-    color: '#65676B',
+    color: '#FFD700',
     fontSize: 15,
     fontStyle: 'italic',
     paddingVertical: 20,
@@ -353,13 +353,13 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#1877F2',
+    backgroundColor: '#FFD700',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
   },
   commentBubble: {
-    backgroundColor: '#F0F2F5',
+    backgroundColor: '#000000',
     borderRadius: 18,
     padding: 8,
     paddingHorizontal: 12,
@@ -368,19 +368,19 @@ const styles = StyleSheet.create({
   commentUsername: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#050505',
+    color: '#FFD700',
     marginBottom: 2,
   },
   commentTextContent: {
     fontSize: 15,
-    color: '#050505',
+    color: '#FFD700',
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#000000',
     borderTopWidth: 1,
-    borderTopColor: '#E4E6EB',
+    borderTopColor: '#333333',
     paddingHorizontal: 12,
     paddingVertical: 12,
     paddingBottom: Platform.OS === 'android' ? 80 : 40, // LIFTED UP!
@@ -395,21 +395,21 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#1877F2',
+    backgroundColor: '#FFD700',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
   },
   placeholderText: {
     fontSize: 14,
-    color: '#fff',
+    color: '#000000',
     fontWeight: 'bold',
   },
   inputWrapper: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0F2F5',
+    backgroundColor: '#000000',
     borderRadius: 20,
     paddingHorizontal: 12,
     paddingVertical: 6,
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
-    color: '#050505',
+    color: '#FFD700',
     maxHeight: 100,
   },
   iconButton: {
@@ -428,11 +428,11 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   postButtonText: {
-    color: '#1877F2',
+    color: '#FFD700',
     fontSize: 15,
     fontWeight: '600',
   },
   postButtonDisabled: {
-    color: '#BCC0C4',
+    color: '#333333',
   },
 });
