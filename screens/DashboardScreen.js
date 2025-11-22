@@ -25,7 +25,6 @@ const Dashboard = ({ navigation, route = {} }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.welcome}>Welcome, {currentUser.username}!</Text>
-
       <View style={styles.optionsContainer}>
         <TouchableOpacity
           style={styles.optionButton}
@@ -47,14 +46,14 @@ const Dashboard = ({ navigation, route = {} }) => {
         >
           <Text style={styles.optionText}>💭 Comment</Text>
         </TouchableOpacity>
-      </View>
 
-      <TouchableOpacity
-        style={styles.logoutButton}
-        onPress={() => navigation.replace("Login")}
-      >
-        <Text style={styles.logoutText}>Logout</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.logoutButton}
+          onPress={() => navigation.replace("Login")}
+        >
+          <Text style={styles.logoutText}>Logout</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
@@ -75,24 +74,26 @@ const styles = StyleSheet.create({
   logoutButton: {
     backgroundColor: "#FFD700",
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 20,
-    marginBottom: 40,
+    marginTop: 12,
+    width: "80%",
+    alignItems: "center",
   },
   logoutText: { color: "#000000", fontWeight: "bold" },
   optionsContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: "column",
     justifyContent: "center",
-    width: "90%",
+    alignItems: "center",
+    width: "80%",
   },
   optionButton: {
     backgroundColor: "#FFD700",
     paddingHorizontal: 20,
-    paddingVertical: 15,
+    paddingVertical: 14,
     borderRadius: 25,
-    margin: 8,
-    minWidth: 120,
+    marginVertical: 8,
+    width: "100%",
     alignItems: "center",
   },
   optionText: { color: "#000000", fontWeight: "bold", fontSize: 16 },

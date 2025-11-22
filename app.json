@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Final_Act2",
-    "slug": "Final_Act2",
+    "name": "Ore_M",
+    "slug": "Ore_M",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/Ore_miko.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-      "splash": {
-      "image": "./assets/splash-icon.png",
+    "splash": {
+      "image": "./assets/Ore_miko.png",
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
@@ -17,16 +17,23 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/Ore_miko.png",
         "backgroundColor": "#000000"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.mikoore.Ore_M"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-sqlite"
-    ]
+    ],
+    "owner": "mikoore",
+    "extra": {
+      "eas": {
+        "projectId": "171c47a0-b4ce-4218-b743-d0a9258ac262"
+      }
+    }
   }
 }

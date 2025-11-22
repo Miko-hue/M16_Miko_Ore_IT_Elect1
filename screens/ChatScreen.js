@@ -23,6 +23,18 @@ const ChatScreen = ({ navigation, route }) => {
   const [text, setText] = useState("");
   const flatListRef = useRef(null);
 
+  const localPics = [
+    require("../assets/pic1.jpg"),
+    require("../assets/pic2.jpg"),
+    require("../assets/straybrowndog.jpg"),
+  ];
+
+  const getLocalPic = (user) => {
+    if (!user) return localPics[0];
+    const id = user.id != null ? user.id : 0;
+    return localPics[id % localPics.length];
+  };
+
   // Load other users
   useEffect(() => {
     if (!currentUser) return;
@@ -110,21 +122,28 @@ const ChatScreen = ({ navigation, route }) => {
   };
 
   const renderProfilePic = (user, size = 50) => {
+    const picStyle = { width: size, height: size, borderRadius: size / 2, marginRight: 10, borderWidth: 2, borderColor: "#FFD700" };
+
     if (user?.profile_picture) {
       return (
-        <Image
-          source={{ uri: user.profile_picture }}
-          style={{ width: size, height: size, borderRadius: size / 2, marginRight: 10, borderWidth: 2, borderColor: "#FFD700" }}
-        />
+        <Image source={{ uri: user.profile_picture }} style={picStyle} />
       );
     }
-    return (
-      <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#FFD700", justifyContent: "center", alignItems: "center", marginRight: 10 }}>
-        <Text style={{ color: "#000000", fontWeight: "bold", fontSize: size / 2.5 }}>
-          {user?.username?.charAt(0).toUpperCase() || "?"}
-        </Text>
-      </View>
-    );
+
+    // Use a local picture from assets if available
+    try {
+      const local = getLocalPic(user);
+      return <Image source={local} style={picStyle} />;
+    } catch (e) {
+      // fallback to initial-letter avatar
+      return (
+        <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#FFD700", justifyContent: "center", alignItems: "center", marginRight: 10 }}>
+          <Text style={{ color: "#000000", fontWeight: "bold", fontSize: size / 2.5 }}>
+            {user?.username?.charAt(0).toUpperCase() || "?"}
+          </Text>
+        </View>
+      );
+    }
   };
 
   if (!currentUser) {
